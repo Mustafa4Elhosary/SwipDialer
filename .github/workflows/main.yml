@@ -1,4 +1,4 @@
-name: Build APK
+.name: Build APK
 on: [push, workflow_dispatch]
 jobs:
   build:
@@ -13,6 +13,7 @@ jobs:
         with:
           gradle-version: '8.9'
       - run: unzip SwipeDialer.zip
+      - run: echo "org.gradle.jvmargs=-Xmx4g" >> SwipeDialer/gradle.properties
       - run: gradle assembleDebug
         working-directory: SwipeDialer
       - uses: actions/upload-artifact@v4
